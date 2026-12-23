@@ -1,0 +1,7 @@
+# Merge this single block into your local config only after reviewing the installed path.
+# Replace the example path. On macOS point to Contents/MacOS/Seclus_Data_MCP in the app.
+[mcp_servers.seclus]
+command = "C:/Seclus/Seclus_Data_MCP.exe"
+args = []
+enabled_tools = ["v3_supported_formats"]
+startup_timeout_sec = 40

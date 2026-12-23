@@ -1,0 +1,20 @@
+{
+  "name": "seclus-local",
+  "interface": {
+    "displayName": "Seclus Data · Local tools"
+  },
+  "plugins": [
+    {
+      "name": "seclus-data",
+      "source": {
+        "source": "local",
+        "path": "./plugins/seclus-data"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

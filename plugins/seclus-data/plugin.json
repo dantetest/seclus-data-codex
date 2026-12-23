@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "seclus-data",
+  "version": "0.1.0",
+  "description": "Guide local alias replacement for AI contract review with Seclus Data. Check supported formats through an optional local MCP connection.",
+  "author": {
+    "name": "Seclus Data"
+  },
+  "homepage": "https://seclus.blctek.com/en/mcp"
+}
