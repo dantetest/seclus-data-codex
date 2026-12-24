@@ -1,6 +1,6 @@
 # Seclus Data for Codex
 
-Replace client names locally before AI contract review and restore names in the reply on the original device. [Seclus Data International Edition](https://seclus.blctek.com/en/) runs on Windows and macOS. This preview plugin teaches the workflow. The desktop app performs the document processing.
+[Seclus Data International Edition](https://seclus.blctek.com/en/) is local document redaction software from [Blctek](https://seclus.blctek.com/en/company) for Windows and macOS. This preview plugin explains how to prepare a contract for AI review and restore unchanged aliases in the reply. The desktop app performs the document processing on the original device.
 
 ## Try the plugin
 
@@ -15,16 +15,18 @@ Start a new session. Try “Use `$seclus-contract-review` to show a fictional co
 
 For a local installation, extract the [release ZIP](https://github.com/dantetest/seclus-data-codex/releases) and use `codex plugin marketplace add ./seclus-data-codex` in place of the first command. Use the actual extracted directory name and keep the hidden `.agents/plugins/marketplace.json` file.
 
-## Example with fictional data
+## Reproduce a fictional contract review
+
+In this [offline exercise](https://github.com/dantetest/seclus-data/tree/main/examples/contract-review), a design contract gives the client 30 days to pay. The reviewer needs to identify when those 30 days start. The reply is scripted so you can compare results without sending a file to any service.
 
 | Where | Example |
 | --- | --- |
-| Desktop original | Mira Vale must pay within 30 days. |
-| Reviewed alias copy | Party A must pay within 30 days. |
-| AI response | When does the 30-day period for Party A start? |
-| After local restoration | When does the 30-day period for Mira Vale start? |
+| Desktop original | Mira Vale must pay the invoice within 30 days. |
+| Reviewed alias copy | Alex Morgan must pay the invoice within 30 days. |
+| Simulated reply | Does Alex Morgan pay within 30 days of invoice receipt or acceptance of the layouts? |
+| After local restoration | Does Mira Vale pay within 30 days of invoice receipt or acceptance of the layouts? |
 
-The alias is illustrative. Review each exported copy for missed names, unique facts and hidden content. Keep the mapping and matching seal locally. An irreversible black-bar export cannot be restored. If aliases change or the seal is missing, stop and verify locally.
+**Check the export before sharing it.** In the 3.1.5 source test, changing the field label from `Client` to `Customer`, `Buyer` or `Party A` left all three occurrences of the name visible. Check for missed names, identifying facts and hidden content even if verification passes. Keep the mapping and matching seal on the original device. Black-bar masking is permanent. If aliases change or the seal is missing, stop and verify locally.
 
 ## Optional MCP check
 
