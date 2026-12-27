@@ -1,4 +1,7 @@
 interface:
-  display_name: "Seclus Data contract review"
-  short_description: "Guide local aliasing and restore AI replies privately"
-  default_prompt: "Use $seclus-contract-review to demonstrate local client-name replacement and restoration with a fictional contract."
+  display_name: "Seclus Contract Review"
+  short_description: "Compare clauses and check aliases before local restoration"
+  default_prompt: "Use $seclus-contract-review to compare the fictional clauses, check aliases and explain the local restoration decision."
+
+policy:
+  allow_implicit_invocation: true

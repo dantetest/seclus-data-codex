@@ -1,41 +1,66 @@
-# Seclus Data for Codex
+# Seclus Contract Review for Codex
 
-[Seclus Data International Edition](https://seclus.blctek.com/en/) is local document redaction software from [Blctek](https://seclus.blctek.com/en/company) for Windows and macOS. This preview plugin explains how to prepare a contract for AI review and restore unchanged aliases in the reply. The desktop app performs the document processing on the original device.
+[中文指南](README.zh-CN.md) · [Download 0.2.0 for Codex](https://github.com/dantetest/seclus-data-codex/releases/download/v0.2.0/seclus-data-codex-0.2.0.zip) · [Release files](https://github.com/dantetest/seclus-data-codex/releases/tag/v0.2.0) · [Read the skill](plugins/seclus-data/skills/seclus-contract-review/SKILL.md)
+
+**Review a pseudonymized contract before restoring client names.** This Codex skill compares obligations, checks exact party aliases and helps you decide when to pause. Try it with fictional text. No desktop installation, licence or MCP connection is needed for the text checks.
+
+> **Original**　Linden A must pay Cove B EUR 4,800 within 20 days.
+>
+> **Reply**　Cove B must pay Linden A EUR 4,800 within 20 business days after acceptance.
+
+Both aliases match exactly. The payer and payee switched places, acceptance became the start event and days became business days. The amount is unchanged. Clarify these changes before restoring the reply.
 
 ## Try the plugin
 
-In a Codex CLI with plugin support, register the catalog and install the plugin.
+In a plugin-capable Codex CLI, run the following commands to add this publisher's marketplace and install the plugin.
 
 ```sh
 codex plugin marketplace add dantetest/seclus-data-codex
 codex plugin add seclus-data@seclus-local
 ```
 
-Start a new session. Try “Use `$seclus-contract-review` to show a fictional contract review without opening files.” These commands register the catalog in your local Codex configuration. Installation does not download the desktop app or configure an MCP server.
+Start a new session and paste this prompt.
 
-For a local installation, extract the [release ZIP](https://github.com/dantetest/seclus-data-codex/releases) and use `codex plugin marketplace add ./seclus-data-codex` in place of the first command. Use the actual extracted directory name and keep the hidden `.agents/plugins/marketplace.json` file.
+```text
+$seclus-data:seclus-contract-review Compare the built-in fictional clauses, check the aliases and explain the next step before restoration.
+```
 
-## Reproduce a fictional contract review
+To try automatic selection, start another session and ask “How do I prepare a contract for private AI review using reversible aliases, then check the reply before restoring the names?” Codex decides whether to load a skill. For a specific review use the full name above or choose it from `/skills`. Check `codex plugin list --marketplace seclus-local --json` for version `0.2.0`, installed and enabled.
 
-In this [offline exercise](https://github.com/dantetest/seclus-data/tree/main/examples/contract-review), a design contract gives the client 30 days to pay. The reviewer needs to identify when those 30 days start. The reply is scripted so you can compare results without sending a file to any service.
+### Other ways to install
 
-| Where | Example |
-| --- | --- |
-| Desktop original | Mira Vale must pay the invoice within 30 days. |
-| Reviewed alias copy | Alex Morgan must pay the invoice within 30 days. |
-| Simulated reply | Does Alex Morgan pay within 30 days of invoice receipt or acceptance of the layouts? |
-| After local restoration | Does Mira Vale pay within 30 days of invoice receipt or acceptance of the layouts? |
+Choose one method. Installing twice can create duplicate skill entries.
 
-**Check the export before sharing it.** In the 3.1.5 source test, changing the field label from `Client` to `Customer`, `Buyer` or `Party A` left all three occurrences of the name visible. Check for missed names, identifying facts and hidden content even if verification passes. Keep the mapping and matching seal on the original device. Black-bar masking is permanent. If aliases change or the seal is missing, stop and verify locally.
+- **Downloaded marketplace.** Extract the [Codex ZIP](https://github.com/dantetest/seclus-data-codex/releases/download/v0.2.0/seclus-data-codex-0.2.0.zip). Keep the hidden `.agents` directory. From the folder containing `seclus-data-codex`, run `codex plugin marketplace add ./seclus-data-codex` in place of the first command, then run the second.
+- **Skill alone.** Paste the request below into Codex. In the next turn or a new session, use `$seclus-contract-review`. For a manual project install, extract [the skill ZIP](https://github.com/dantetest/seclus-data-codex/releases/download/v0.2.0/seclus-contract-review-0.2.0.zip) into `.agents/skills/` so the file is `.agents/skills/seclus-contract-review/SKILL.md`.
+
+```text
+$skill-installer Install https://github.com/dantetest/seclus-data-codex/tree/v0.2.0/plugins/seclus-data/skills/seclus-contract-review
+```
+
+## What it checks
+
+| Task | What to provide | What you get |
+| --- | --- | --- |
+| Prepare for private AI review | A description of your workflow | A local checklist for missed identifiers, hidden content and re-identifying context |
+| Compare clauses | Two cleared passages with aliases | Changes in parties, obligations, amounts, currency, deadlines, triggers and exceptions |
+| Check alias integrity | Cleared baseline and reply | Missing, unexpected or ambiguous aliases, including confusing characters such as `Bay-1` and `Bay-l` |
+| Check before restoration | Cleared text and a local status only | A reason to stop, review locally or proceed to a local check. No seal validation or automatic restoration |
+
+A missing alias in a short reply can be intentional. Never guess a replacement. Keep your original, identity mapping, export seal, private folders and restored reply on the original device outside the agent workspace. Verify the task and matching export locally. Black-bar masking is irreversible.
+
+**Check the export before sharing.** The model receives the text you submit. Only paste the minimum excerpt you have manually checked and are authorized to share. A “verified” export may still contain names. A [3.1.5 source exercise](https://github.com/dantetest/seclus-data/tree/main/examples/contract-review) found missed names under Customer, Buyer and Party A. Check every occurrence, comments, metadata, signatures, attachments and scanned text. Review output yourself before acting.
 
 ## Optional MCP check
 
-[Download Seclus Data](https://seclus.blctek.com/en/download). Review [the guide](https://seclus.blctek.com/en/mcp). Merge the single block in [codex-formats-only.toml](codex-formats-only.toml) into your user-level Codex configuration with the actual executable path. Update an existing seclus block in place if present. Start a new session. Ask “Call only Seclus Data v3_supported_formats and report the extensions.” Check the tool event. A prose answer alone cannot verify the connection.
+[Seclus Data International Edition](https://seclus.blctek.com/en/) by [Blctek](https://seclus.blctek.com/en/company) is separate Windows and macOS document redaction software. The desktop app handles file processing, local alias mapping and [restoration](https://seclus.blctek.com/en/restore). It requires an active trial or licence for document processing. This plugin includes no executable, connector or licence.
 
-The allowlist limits this server's tools. It leaves other client capabilities unchanged. Keep private files and their directories outside the agent's workspace. Detection can return original values. Perform replacement and restoration in the desktop app. The 3.1.5 stdio server has six tools. Its local HTTP bridge has five and cannot save mappings or restore replies. The public website has no MCP endpoint.
+For a live check only, see the [local MCP guide](https://seclus.blctek.com/en/mcp) and merge [this formats-only example](codex-formats-only.toml) with the actual installed executable path. In a new session ask the skill to check supported input formats. Confirm a successful `v3_supported_formats` event. Its output cannot establish which replies can be restored. Detection can return original values. The allowlist does not restrict other client tools. The public website has no MCP endpoint.
 
-Document processing in the desktop release requires an active trial or paid licence. Installing this plugin does not grant a licence to the desktop product or its source code. See [pricing](https://seclus.blctek.com/en/pricing) and the [desktop software licence](https://seclus.blctek.com/en/eula).
+## Update or remove
 
-[Lawyer workflow](https://seclus.blctek.com/en/for/lawyers) · [Restoration](https://seclus.blctek.com/en/restore) · [Test report](https://seclus.blctek.com/en/verification)
+For an existing GitHub marketplace install, run `codex plugin marketplace upgrade seclus-local`, then `codex plugin add seclus-data@seclus-local` and verify the version in a fresh session. For a local ZIP, replace the extracted directory with the new copy at the same location and reinstall. For a standalone skill, keep a backup of any edits outside the skill folder before replacing it. Desktop releases are independent.
 
-To remove the preview, use `codex plugin remove seclus-data@seclus-local` and `codex plugin marketplace remove seclus-local`. If you added an MCP block, remove only that block or revert to your prior settings.
+Remove the plugin with `codex plugin remove seclus-data@seclus-local`. If unused, remove the marketplace with `codex plugin marketplace remove seclus-local`. Undo any optional MCP settings separately.
+
+[Reproducible checks](CHECKS.md) · [Desktop downloads](https://seclus.blctek.com/en/download) · [Software licence](https://seclus.blctek.com/en/eula)
