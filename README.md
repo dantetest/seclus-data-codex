@@ -64,3 +64,4 @@ For an existing GitHub marketplace install, run `codex plugin marketplace upgrad
 Remove the plugin with `codex plugin remove seclus-data@seclus-local`. If unused, remove the marketplace with `codex plugin marketplace remove seclus-local`. Undo any optional MCP settings separately.
 
 [Reproducible checks](CHECKS.md) · [Desktop downloads](https://seclus.blctek.com/en/download) · [Software licence](https://seclus.blctek.com/en/eula)
+[![M8ven Score](https://m8ven.ai/badge/mcp/dantetest-seclus-data-codex-vpuy3t?v=6c249d8b5dfc7ce526474b25138f5872)](https://m8ven.ai/mcp/dantetest-seclus-data-codex-vpuy3t?s=readme)
